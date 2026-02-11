@@ -43,13 +43,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             SimpleCalculatorTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-//                    Greeting(
-//                        name = "Android",
-//                        modifier = Modifier.padding(innerPadding)
-//                    )
+                Scaffold(modifier = Modifier.fillMaxSize(), topBar = {MYTopBar()}) { innerPadding ->
                     Calculator(modifier = Modifier.padding(innerPadding))
-                    MYTopBar()
                 }
             }
         }
@@ -64,7 +59,7 @@ fun MYTopBar() {
                     titleContentColor = MaterialTheme.colorScheme.primary,
                 ),
                 title = {
-                    Text("Top app bar")
+                    Text("Calculator App")
                 },
                 actions = {
                     IconButton(onClick = { /*TODO*/ }) {
